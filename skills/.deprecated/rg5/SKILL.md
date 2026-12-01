@@ -1,5 +1,5 @@
 ---
-name: rg3
+name: rg5
 description: Manual invocation only
 disable-model-invocation: true
 ---
