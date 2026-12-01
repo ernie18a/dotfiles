@@ -4,7 +4,7 @@ description: Manual invocation only
 disable-model-invocation: true
 ---
 
-未指定範圍時，只處理 `/g/data/tv26101718708/.read3/` 底下的檔案。
+未指定範圍時，優先處理 `/g/hedge/tally/jate.words.tsv`，其中找不到時再處理 `/g/data/tv26101718708/.read3/` 底下的檔案。
 
 - 一律用 `rg`，固定字串、不分大小寫、不使用 `--hidden`，篩選檔名時以 `-l` 納入、以 `--files-without-match` 排除。
 - 第一輪關鍵詞依使用者需求擬定，一律英文，是同一概念在該領域實際通用的稱呼，包含同義詞、縮寫與詞形變化，不收會造成誤會的詞。擬定前不讀取搜索範圍內的檔案與檔名。
