@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# 對 e n o 的 agy 兩組模型與 codex 各送一次 hi，讓免費額度的倒數計時開始
+# 對 e n o 的 agy 與 codex 各送一次 hi，讓免費額度的倒數計時開始
+# agy：e 觸發 Gemini 4 Hydrogen 與 Claude Sonnet 5.5，n o 只觸發 Gemini 4 Hydrogen
 # 用法：bash u.freetier.sh（非 root 時自動以 sudo 重新執行）
-# 九個呼叫同時並行；只連結認證、MCP 為空、停用工具，避免載入使用者環境
+# 七個呼叫同時並行；只連結認證、MCP 為空、停用工具，避免載入使用者環境
 # 每個子程序以 PR_SET_PDEATHSIG 綁定父程序，主腳本死亡時一併被 SIGKILL
 [ "$EUID" -eq 0 ] || exec sudo bash "$0"
 trap 'kill 0' INT TERM
@@ -17,9 +18,9 @@ kick() {
     && echo "OK    $1 $3" || echo "FAIL  $1 $3"
 }
 
+kick e "$AGY" claude-sonnet-5-5-low &
 for u in e n o; do
-  kick "$u" "$AGY" gemini-3.8-flash-low &
-  kick "$u" "$AGY" gpt-oss-120b-medium &
+  kick "$u" "$AGY" gemini-4-hydrogen-low &
   kick "$u" "$CODEX" gpt-6-luna &
 done
 wait
