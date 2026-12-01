@@ -26,7 +26,7 @@ disable-model-invocation: true
 
 # Places
 - `./` 頂層只放以下項目，工具無法變更位置的項目例外
-  - entry script：使用者直接執行的腳本
+  - entry script：使用者直接執行的腳本, 通常叫做 run.sh or main.py, 如果有多個 需要使用者手動執行腳本則遵守 skill `name` 來命名 
   - `./DATA/`：被 entry script 觸發的腳本與多個腳本共用的模組
   - `./DATA/confs.*`：存放不需要頻繁切換的 parameter
   - `./conf.*`：存放使用者有提到而且需要 user 頻繁切換的 parameter
