@@ -26,13 +26,18 @@ disable-model-invocation: true
 
 # Places
 - `./` 頂層只放以下項目，工具無法變更位置的項目例外
-  - entry script：使用者直接執行的腳本, 通常叫做 run.sh or main.py, 如果有多個 需要使用者手動執行腳本則遵守 skill `name` 來命名 
+  - entry script：使用者直接執行的腳本
   - `./DATA/`：被 entry script 觸發的腳本與多個腳本共用的模組
-  - `./DATA/confs.*`：存放不需要頻繁切換的 parameter
-  - `./conf.*`：存放使用者有提到而且需要 user 頻繁切換的 parameter
+  - `./DATA/confs*`：存放不需要頻繁切換的 parameter
+  - `./conf*`：存放使用者有提到而且需要 user 頻繁切換的 parameter
   - `./IN/`：user 手動提供提供的檔案的存放位置，非永久保存區, 腳本存取時不針對檔案名稱  
   - `./TMP/`：中間檔與以 atomic replace 切換至 `./OUT/` 的檔案; 所有非業務代碼暫存檔或輕量級測試的暫存檔存放位置; 存放代碼能重復產生, 但是 不是使用者需要的最終檔案.
   - `./OUT/`：user 要求的檔案，也是判斷項目是否已完成的唯一依據。每個檔案產生完立即移入。
+
+# 命名原則
+- 版本迭代時，內容與其他版本不同的項目命名為 `<name><N>`，`<N>` 為版本號，內容相同的項目各版本共用。
+- `./OUT/` 的產物對應單一 `./IN/` 檔時沿用該檔名，只改副檔名，版本迭代時一律在名稱後加 `<N>`。
+- conf 與 confs 預設使用 `.ini`，語言或工具無法使用時才改用其他格式。
 
 # Machine
 - AI 推論僅允許使用 GPU，否則報錯。
