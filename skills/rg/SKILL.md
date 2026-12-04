@@ -4,7 +4,7 @@ description: Manual invocation only
 disable-model-invocation: true
 ---
 
-未指定範圍時，依使用者需求從 `/g/hedge/jate/unusual.tsv` 最後一欄的命中詞選出關鍵詞，再到 `/g/data/tv26101718708/.read3/` 底下的檔案搜尋。
+未指定範圍時，依使用者需求從 `/g/hedge/jate/DATA/unusual.tsv` 最後一欄的命中詞選出關鍵詞，再到 `/g/data/tv26101718708/.read3/` 底下的檔案搜尋。
 
 一律用 `rg`，固定字串、不分大小寫、不使用 `--hidden`。
 

@@ -1,10 +1,10 @@
 ---
-name: rg2
+name: rg6
 description: Manual invocation only
 disable-model-invocation: true
 ---
 
-未指定範圍時，依使用者需求從 `/g/hedge/tally/unusual.tsv` 最後一欄的命中詞選出關鍵詞，再到 `/g/data/tv26101718708/.read3/` 底下的檔案搜尋。
+未指定範圍時，依使用者需求從 `/g/hedge/jate/DATA/unusual.tsv` 最後一欄的命中詞選出關鍵詞，再到 `/g/data/tv26101718708/.read3/` 底下的檔案搜尋。
 
 一律用 `rg`，固定字串、不分大小寫、不使用 `--hidden`。關鍵詞一律英文，是同一概念在該領域實際通用的稱呼。
 
@@ -18,4 +18,9 @@ disable-model-invocation: true
 
 ## 閱讀
 
-候選清單分批，平行交給 model 為 haiku 的 sub agent。每個 sub agent 收到使用者需求原文與該批檔案路徑，讀完整個檔案，逐檔回報是否符合需求，並附上作為依據的原文行。依各批回報整合出符合使用者需求的結果。
+依當下執行環境指定 sub agent 模型：
+
+- if Claude then 呼叫 Agent 工具時傳入 `model: "haiku"`
+- if agy then Hydrogen
+
+候選清單分批，平行交給 sub agent。每個 sub agent 收到使用者需求原文與該批檔案路徑，讀完整個檔案，逐檔回報是否符合需求，並附上作為依據的原文行。依各批回報整合出符合使用者需求的結果。
