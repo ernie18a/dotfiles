@@ -31,7 +31,7 @@ disable-model-invocation: true
   - `./DATA/confs*`：存放不需要頻繁切換的 parameter
   - `./conf*`：存放使用者有提到而且需要 user 頻繁切換的 parameter
   - `./IN/`：user 手動提供提供的檔案的存放位置，非永久保存區, 腳本存取時不針對檔案名稱  
-  - `./TMP/`：中間檔與以 atomic replace 切換至 `./OUT/` 的檔案; 所有非業務代碼暫存檔或輕量級測試的暫存檔存放位置; 存放代碼能重復產生, 但是 不是使用者需要的最終檔案.
+  - `./TMP/`：中間檔與以 atomic replace 切換至 `./OUT/` 的檔案。所有非業務代碼暫存檔與輕量級測試暫存檔的存放位置，工具預設寫入專案目錄的快取一律以參數指定至此。存放代碼能重復產生但不是使用者需要的最終檔案。
   - `./OUT/`：user 要求的檔案，也是判斷項目是否已完成的唯一依據。每個檔案產生完立即移入。
 
 # 命名原則
@@ -51,9 +51,9 @@ disable-model-invocation: true
 - `torch.jit.load` is deprecated. Please switch to `torch.export`
 
 # Misc
-- 僅執行 static checks、dependency resolution 與 declared-vs-imported consistency.
+- 僅執行 static checks、dependency resolution 與 declared-vs-imported consistency。
+- Python static checks 僅使用 `uvx ruff check --select F` 與 `uvx mypy --ignore-missing-imports`，type check 僅針對專案自身程式碼。
 - Python 以 uv pip compile 僅讀 metadata 解析版本，不建置原始碼。PyPI 依賴加 --only-binary :all:，git 依賴只讀取 repo 內 pyproject.toml 的靜態 metadata。
-- type check 僅針對專案自身程式碼.
 - 引入中國 AI 平台套件時，確認模型下載源；海外環境指定 HuggingFace，例如 `hub="hf"`。
 - 若使用 gated HuggingFace 模型，附上該模型同意存取條款的 URL `https://huggingface.co/<org>/<model>`。
 - 完成任務後只能回復 `DONE`, 不回復其他資訊
