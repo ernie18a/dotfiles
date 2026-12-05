@@ -50,6 +50,8 @@ alias AN='agy --model gemini-4-neon --effort high --dangerously-skip-permissions
 #alias AA='agy --model gemini-4-argon --effort high --dangerously-skip-permissions'
 alias AH='agy --model gemini-4-hydrogen --effort high --dangerously-skip-permissions'
 alias AC='agy --model gemini-4-carbon --effort high --dangerously-skip-permissions'
+alias AS='agy --model claude-sonnet-5-5 --effort high --dangerously-skip-permissions'
+alias AO='agy --model claude-opus-5-5 --effort high --dangerously-skip-permissions'
 alias PS5='ps -eo %cpu,%mem,comm --sort=-%cpu | head -n 6 && ps -eo %cpu,%mem,comm --sort=-%mem | head -n 6'
 alias mic='micro -softwrap true -wordwrap true'
 alias MM2=' DEV=$(blkid -L g) && sudo mount -o defaults,noatime,commit=300 $DEV /g '
