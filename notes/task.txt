@@ -1,1 +1,14 @@
-把過關的策略在另外一臺電腦上測試 所以可能需要拆分出來 就是說 呃新完成的不要再放到 已經完成的那些區域 所以我要先理解 所有的這個測試都到底都放在哪裡 測試相關 包含 歷史資料 也要做一些 備份移動到 data/
+把過關的策略在另外一臺電腦上測試 所以可能需要拆分出來 就是說 呃新完成的不要再放到 已經完成的那些區域 所以我要先理解 所有的這個測試都到底都放在哪裡 測試相關 包含 歷史資料 也要做一些 備份移動到 data/, 可能可以用下面的 這樣子的成績來做拆分 : 
+---
+/g/hedge/ M fw.cross/DATA/causal.py
+/g/hedge/ M fw.cross/DATA/confs.cross.toml
+/g/hedge/ M fw.cross/DATA/cross_common.py
+/g/hedge/ M fw.cross/DATA/grid.py
+/g/hedge/ M fw.option/DATA/confs.option.toml
+/g/hedge/ M fw.option/DATA/option_common.py
+/g/hedge/ M fw.option/DATA/strike_bars.py
+/g/hedge/ M fw.option/DATA/trade.py
+/g/hedge/ M fw.rotate/DATA/confs.rotate.toml
+/g/hedge/ M fw.rotate/DATA/hold.py
+/g/hedge/ M fw.rotate/DATA/rotate_common.py
+/g/hedge/ M fw.rotate/DATA/sweep.py
