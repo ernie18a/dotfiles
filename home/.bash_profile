@@ -50,8 +50,8 @@ alias AN='agy --model gemini-4-neon --effort medium --dangerously-skip-permissio
 SINGLE() { bash -c "$(cat ~/.G/dotfiles/curl/u.single.sh 2>/dev/null || curl -fsSL https://raw.githubusercontent.com/ernie18a/dotfiles/refs/heads/main/curl/u.single.sh)"; }
 alias AH='agy --model gemini-4-hydrogen --effort medium --dangerously-skip-permissions'
 alias AC='agy --model gemini-4-carbon --effort medium --dangerously-skip-permissions'
-alias AS='agy --model claude-sonnet-5-5 --effort high --dangerously-skip-permissions'
-alias AO='agy --model claude-opus-5-5 --effort high --dangerously-skip-permissions'
+alias AS='agy --model claude-sonnet-5-5 --effort medium --dangerously-skip-permissions'
+alias AO='agy --model claude-opus-5-5 --effort medium --dangerously-skip-permissions'
 alias PS5='ps -eo %cpu,%mem,comm --sort=-%cpu | head -n 6 && ps -eo %cpu,%mem,comm --sort=-%mem | head -n 6'
 alias mic='micro -softwrap true -wordwrap true'
 alias MM2=' DEV=$(blkid -L g) && sudo mount -o defaults,noatime,commit=300 $DEV /g '
