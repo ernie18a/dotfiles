@@ -1,0 +1,71 @@
+import os
+import sys
+import mimetypes
+from google.auth.transport.requests import Request
+from google.oauth2.credentials import Credentials
+from google_auth_oauthlib.flow import InstalledAppFlow
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaFileUpload
+
+# 權限範圍：僅限存取此腳本建立的檔案與指定資料夾
+SCOPES = ['https://www.googleapis.com/auth/drive.file']
+CREDENTIALS_FILE = 'credentials.json'
+TOKEN_FILE = 'token.json'
+
+def get_drive_service():
+    creds = None
+    if os.path.exists(TOKEN_FILE):
+        creds = Credentials.from_authorized_user_file(TOKEN_FILE, SCOPES)
+    
+    if not creds or not creds.valid:
+        if creds and creds.expired and creds.refresh_token:
+            # 背景自動刷新，不跳出視窗
+            creds.refresh(Request())
+        else:
+            # 僅首次執行會開啟瀏覽器進行一次性授權
+            flow = InstalledAppFlow.from_client_secrets_file(CREDENTIALS_FILE, SCOPES)
+            creds = flow.run_local_server(port=0)
+        
+        with open(TOKEN_FILE, 'w') as token:
+            token.write(creds.to_json())
+
+    return build('drive', 'v3', credentials=creds)
+
+def upload_file(file_path: str, folder_id: str):
+    if not os.path.isfile(file_path):
+        raise FileNotFoundError(f"找不到檔案: {file_path}")
+
+    service = get_drive_service()
+    file_name = os.path.basename(file_path)
+    mime_type, _ = mimetypes.guess_type(file_path)
+    mime_type = mime_type or 'application/octet-stream'
+
+    file_metadata = {
+        'name': file_name,
+        'parents': [folder_id]
+    }
+    
+    # resumable=True 支援大檔案與斷點續傳
+    media = MediaFileUpload(file_path, mimetype=mime_type, resumable=True)
+    
+    request = service.files().create(
+        body=file_metadata,
+        media_body=media,
+        fields='id, name, webViewLink'
+    )
+
+    response = None
+    while response is None:
+        status, response = request.next_chunk()
+        if status:
+            print(f"上傳進度: {int(status.progress() * 100)}%")
+
+    print(f"上傳完成 | 名稱: {response.get('name')} | ID: {response.get('id')}")
+    print(f"連結: {response.get('webViewLink')}")
+
+if __name__ == '__main__':
+    if len(sys.argv) < 3:
+        print("用法: python gdrive_upload.py <本機檔案路徑> <Google_Drive_資料夾_ID>")
+        sys.exit(1)
+    
+    upload_file(sys.argv[1], sys.argv[2])
