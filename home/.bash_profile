@@ -240,3 +240,4 @@ GRCA()  { (cd ~/.G; for R in */; do (cd "$R"; git fetch -p && git reset --hard o
 CT() { cat ~/.T$1 2>/dev/null ; }
 VT() { vim ~/.T$1 ; }
 HG() { cat ~/.bash_history | grep -ai --color "$1" ; }
+GDU() { uv run --no-project /g/tools/googledrive/main.py "$1" ; }
