@@ -1,71 +1,27 @@
-import os
-import sys
-import mimetypes
-from google.auth.transport.requests import Request
-from google.oauth2.credentials import Credentials
-from google_auth_oauthlib.flow import InstalledAppFlow
-from googleapiclient.discovery import build
-from googleapiclient.http import MediaFileUpload
+防護底層邏輯：前置防護節點（WAF/CDN）的核心機制在於識別請求來源是否為「真實使用者操作的瀏覽器」。判定依據為連線與環境特徵，與請求的具體內容無關。
 
-# 權限範圍：僅限存取此腳本建立的檔案與指定資料夾
-SCOPES = ['https://www.googleapis.com/auth/drive.file']
-CREDENTIALS_FILE = 'credentials.json'
-TOKEN_FILE = 'token.json'
+雙層檢測架構：
 
-def get_drive_service():
-    creds = None
-    if os.path.exists(TOKEN_FILE):
-        creds = Credentials.from_authorized_user_file(TOKEN_FILE, SCOPES)
-    
-    if not creds or not creds.valid:
-        if creds and creds.expired and creds.refresh_token:
-            # 背景自動刷新，不跳出視窗
-            creds.refresh(Request())
-        else:
-            # 僅首次執行會開啟瀏覽器進行一次性授權
-            flow = InstalledAppFlow.from_client_secrets_file(CREDENTIALS_FILE, SCOPES)
-            creds = flow.run_local_server(port=0)
-        
-        with open(TOKEN_FILE, 'w') as token:
-            token.write(creds.to_json())
+2.1 傳輸與連線層（請求發起階段）：
 
-    return build('drive', 'v3', credentials=creds)
+2.1.1 TLS 握手指紋（JA3/JA4）：指令列工具、程式語言 HTTP 函式庫與主流瀏覽器的加密套件排列順序存在顯著差異。
 
-def upload_file(file_path: str, folder_id: str):
-    if not os.path.isfile(file_path):
-        raise FileNotFoundError(f"找不到檔案: {file_path}")
+2.1.2 HTTP/2 參數設定與標頭順序：真實瀏覽器具有固定且一致的協議樣式。
 
-    service = get_drive_service()
-    file_name = os.path.basename(file_path)
-    mime_type, _ = mimetypes.guess_type(file_path)
-    mime_type = mime_type or 'application/octet-stream'
+2.1.3 IP 信譽評估：區分資料中心與住宅網路屬性，並檢核歷史濫用紀錄。
 
-    file_metadata = {
-        'name': file_name,
-        'parents': [folder_id]
-    }
-    
-    # resumable=True 支援大檔案與斷點續傳
-    media = MediaFileUpload(file_path, mimetype=mime_type, resumable=True)
-    
-    request = service.files().create(
-        body=file_metadata,
-        media_body=media,
-        fields='id, name, webViewLink'
-    )
+2.2 執行環境層（挑戰驗證階段）：
 
-    response = None
-    while response is None:
-        status, response = request.next_chunk()
-        if status:
-            print(f"上傳進度: {int(status.progress() * 100)}%")
+2.2.1 下發動態 JavaScript 腳本，強制於客戶端執行。
 
-    print(f"上傳完成 | 名稱: {response.get('name')} | ID: {response.get('id')}")
-    print(f"連結: {response.get('webViewLink')}")
+2.2.2 腳本檢測瀏覽器環境特徵（如 navigator 物件、canvas 渲染等），並要求完成運算證明。
 
-if __name__ == '__main__':
-    if len(sys.argv) < 3:
-        print("用法: python gdrive_upload.py <本機檔案路徑> <Google_Drive_資料夾_ID>")
-        sys.exit(1)
-    
-    upload_file(sys.argv[1], sys.argv[2])
+2.2.3 驗證通過後簽發具時效性的通行憑證（Cookie），後續請求憑此憑證直接存取。
+
+常見攔截痛點：
+
+3.1 嚴格預設規則：當目標伺服器將策略設為「無通行憑證一律觸發驗證」時，首次請求即會收到挑戰狀態標頭。
+
+3.2 非 IP 因素攔截：即使來源為高信譽網路環境，只要底層連線特徵不符合真實瀏覽器規範，仍會在初始階段被阻擋。
+
+3.3 執行引擎缺失：純 HTTP 客戶端工具不具備 JavaScript 執行環境，無法完成環境探測與運算驗證，因此永遠無法取得通行憑證。
