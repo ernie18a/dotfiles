@@ -1,5 +1,5 @@
 ---
-name: tmp
+name: fw
 description: Manual invocation only
 disable-model-invocation: true
 ---
