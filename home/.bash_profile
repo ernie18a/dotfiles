@@ -48,6 +48,7 @@ alias OT='codex --yolo -m gpt-6.2-terra -c model_reasoning_effort=high'
 alias OR='codex --yolo resume'
 alias AR='agy -c --dangerously-skip-permissions'
 alias AN='agy --model gemini-4-neon --effort medium --dangerously-skip-permissions'
+alias ANH='agy --model gemini-4-neon --effort high --dangerously-skip-permissions'
 SINGLE() { bash -c "$(cat ~/.G/dotfiles/curl/u.single.sh 2>/dev/null || curl -fsSL https://raw.githubusercontent.com/ernie18a/dotfiles/refs/heads/main/curl/u.single.sh)"; }
 alias AH='agy --model gemini-4-hydrogen --effort medium --dangerously-skip-permissions'
 alias AC='agy --model gemini-4-carbon --effort medium --dangerously-skip-permissions'
