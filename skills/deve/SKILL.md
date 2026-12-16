@@ -47,7 +47,7 @@ disable-model-invocation: true
 - dtype 一律顯式且一致，Transformers 以 dtype 參數指定。
 - 推論採用模型官方推論程式碼的預設 dtype，官方未提供時查證模型卡或原始碼的訓練 dtype。
 - dtype：RTX 4050 用官方預設 dtype。T4 用 fp16，官方未支援 fp16 推論時改用 fp32。
-- 僅在任務可能觸及硬體瓶頸時依 `references/85.md` 排程：CPU、RAM、GPU 與 VRAM 目標使用率約 `85%`，VRAM 總用量上限為 T4 15GB 與 RTX 4050 6GB。
+- 遵守 `references/85.md`, CPU、RAM、GPU 與 VRAM 目標使用率約 `85%`，預設 VRAM 總用量上限為 T4 15GB 與 RTX 4050 6GB。
 - `torch.jit.load` is deprecated. Please switch to `torch.export`
 
 # Misc
