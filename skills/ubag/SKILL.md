@@ -4,14 +4,7 @@ description: Manual invocation only
 disable-model-invocation: true
 ---
 
-- 執行任務時主動評估並拆出適合交派給 subagent 的子任務。
-- 子任務符合以下任一條件時留在主流程：
-  - 判斷依賴先前累積的觀察或需要跨項目取捨。
-  - 步驟有先後依賴或寫入共用狀態。
-  - 整合各 subagent 的回報。
-- 其餘子任務符合以下任一條件時交派給 subagent 處理：
-  - 輸入量或中間產出龐大，主流程只需結論。
-  - 多個子項彼此獨立，可平行推進。
-  - 需要以不受先前脈絡影響的視角查核產出。
-  - 察覺自己正要抽樣、略讀或以其餘類似帶過。
-- 交派時提供該子任務的目標、範圍與回報要求。
+- 依當下執行環境呼叫 subagent（不指定固定模型，依任務需求自由指派或使用預設）：
+- if Claude then 呼叫 Agent 工具
+- if Codex then 呼叫 `spawn_agent` 並傳入 `fork_turns: "none"`
+- if agy then 呼叫 `swarm` 工具的 `add` 建立 worker，整合完所有回報後呼叫 `kill` 結束全部 worker
