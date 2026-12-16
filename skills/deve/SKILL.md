@@ -17,11 +17,7 @@ disable-model-invocation: true
 - 使用 fail fast、straight-line programming。處理多個項目時，某一項出錯就回報錯誤並跳過該項，該項不寫入 `./OUT/`，繼續處理下一項。
 - no presence-check
 - 預設不使用 Options、Optional Arguments 或 Flags。
-- Python 程式碼除 PEP 723 metadata 外，不得包含任何註解或 docstring。
-- 腳本依賴使用 PEP 723 宣告，不產生 .lock 檔。
-- requires-python 設明確上限，以最重依賴的最高支援版本為準。
-- 依賴一律採用最新版本。預設來源為 PyPI 官方發布，PyPI 上沒有該套件或最新版落後於官方 GitHub repo 時，改用官方 repo 的 git 依賴並固定到最新 commit。
-- 僅在 Cargo 原生 config 無法表達需求時新增 Cargo wrapper script。
+- 依專案使用語言遵守對應參考檔：Python 讀 `references/py.md`，Rust 讀 `references/rs.md`。
 - 預設隱藏所有 stdout, 除非使用者要求
 
 # Places
@@ -36,24 +32,19 @@ disable-model-invocation: true
 - 跨專案共用的套件、模型與編譯快取一律留在 `~/.cache`，不以參數或環境變數改指至 `./TMP/`。
 
 # 命名原則
-- 專案第一個 entry script 命名為 `main.py`，shell 命名為 `run.sh`。
+- 專案第一個 entry script 命名為 `main.<ext>`，shell 命名為 `run.sh`。
 - 版本迭代時，內容與其他版本不同的項目沿用前一版的 `<name>`，命名為 `<name><N>`，`<N>` 為版本號，內容相同的項目各版本共用。
 - `./OUT/` 的產物對應單一 `./IN/` 檔時沿用該檔名，只改副檔名，版本迭代時一律在名稱後加 `<N>`。
 - conf 與 confs 預設使用 `.ini`，語言或工具無法使用時才改用其他格式。
 
 # Machine
 - AI 推論僅允許使用 GPU，否則報錯。
-- 執行環境只有 Colab T4 與 RTX 4050 兩種，程式以 `"T4" in torch.cuda.get_device_name(0)` 判斷，不處理其他 GPU。
-- dtype 一律顯式且一致，Transformers 以 dtype 參數指定。
-- 推論採用模型官方推論程式碼的預設 dtype，官方未提供時查證模型卡或原始碼的訓練 dtype。
-- dtype：RTX 4050 用官方預設 dtype。T4 用 fp16，官方未支援 fp16 推論時改用 fp32。
-- 遵守 `references/85.md`, CPU、RAM、GPU 與 VRAM 目標使用率約 `85%`，預設 VRAM 總用量上限為 T4 15GB 與 RTX 4050 6GB。
-- `torch.jit.load` is deprecated. Please switch to `torch.export`
+- 預設執行環境為 Colab T4 與 RTX 4050，其他 GPU 依實際硬體能力與可用 VRAM 動態偵測。
+- dtype 一律顯式且一致，優先採用模型官方推論預設值，官方未提供時查證模型卡或原始碼訓練 dtype。不支援 bf16 的 GPU 如 T4 改用 fp16，官方未支援 fp16 推論時改用 fp32。
+- 遵守 `references/85.md`，CPU、RAM、GPU 與 VRAM 目標使用率約 `85%`，預設 VRAM 總用量上限為 T4 15GB 與 RTX 4050 6GB，其他 GPU 依實測總量計算。
 
 # Misc
 - 僅執行 static checks、dependency resolution 與 declared-vs-imported consistency。
-- Python static checks 僅使用 `uvx ruff check --select F` 與 `uvx mypy --ignore-missing-imports`，type check 僅針對專案自身程式碼。
-- Python 以 uv pip compile 僅讀 metadata 解析版本，不建置原始碼。PyPI 依賴加 --only-binary :all:，git 依賴只讀取 repo 內 pyproject.toml 的靜態 metadata。
-- 引入中國 AI 平台套件時，確認模型下載源；海外環境指定 HuggingFace，例如 `hub="hf"`。
+- 引入中國 AI 平台套件時確認模型下載源，海外環境指定 HuggingFace。
 - 若使用 gated HuggingFace 模型，附上該模型同意存取條款的 URL `https://huggingface.co/<org>/<model>`。
 - 完成任務後只能回復 `DONE`, 不回復其他資訊

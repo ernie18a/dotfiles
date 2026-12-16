@@ -1,0 +1,4 @@
+- 專案採 workspace 分層，共用資料讀寫與計算核心置於獨立基礎 crate，變動規則置於薄 crate。
+- 資料讀寫以 `arrow-rs` 與 `parquet` 搭配連續切片，並行以單行程常駐 `rayon` 工作竊取池共享單份唯讀資料，建置啟用 `-C target-cpu=native`。
+- 僅在 Cargo 原生 config 無法表達需求時新增 Cargo wrapper script。
+- static checks 使用 `cargo check --workspace` 與 `cargo clippy --workspace --no-deps`。
