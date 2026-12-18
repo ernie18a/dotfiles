@@ -50,7 +50,7 @@ alias AR='agy -c --dangerously-skip-permissions'
 alias AN='agy --model gemini-4-neon --effort medium --dangerously-skip-permissions'
 alias ANH='agy --model gemini-4-neon --effort high --dangerously-skip-permissions'
 SINGLE() { bash -c "$(cat ~/.G/dotfiles/curl/u.single.sh 2>/dev/null || curl -fsSL https://raw.githubusercontent.com/ernie18a/dotfiles/refs/heads/main/curl/u.single.sh)"; }
-alias AH='agy --model gemini-4-hydrogen --effort medium --dangerously-skip-permissions'
+alias AH='agy --model gemini-4-helium --effort medium --dangerously-skip-permissions'
 alias AC='agy --model gemini-4-carbon --effort medium --dangerously-skip-permissions'
 alias AS='agy --model claude-sonnet-5-5 --effort medium --dangerously-skip-permissions'
 alias AO='agy --model claude-opus-5-5 --effort medium --dangerously-skip-permissions'
