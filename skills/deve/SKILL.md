@@ -41,7 +41,7 @@ disable-model-invocation: true
 - AI 推論僅允許使用 GPU，否則報錯。
 - 預設執行環境為 Colab T4 與 RTX 4050，其他 GPU 依實際硬體能力與可用 VRAM 動態偵測。
 - dtype 一律顯式且一致，優先採用模型官方推論預設值，官方未提供時查證模型卡或原始碼訓練 dtype。不支援 bf16 的 GPU 如 T4 改用 fp16，官方未支援 fp16 推論時改用 fp32。
-- 遵守 `references/85.md`，CPU、RAM、GPU 與 VRAM 目標使用率約 `85%`，預設 VRAM 總用量上限為 T4 15GB 與 RTX 4050 6GB，其他 GPU 依實測總量計算。
+- 計算或資料量形成瓶頸時遵守 `references/85.md`，CPU、RAM、GPU 與 VRAM 目標使用率約 `85%`，預設 VRAM 總用量上限為 T4 15GB 與 RTX 4050 6GB，其他 GPU 依實測總量計算。
 
 # Misc
 - 僅執行 static checks、dependency resolution 與 declared-vs-imported consistency。
