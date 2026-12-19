@@ -117,7 +117,8 @@ alias GGG2=' eval "$(ssh-agent -s)" ; ssh-add ~/.ssh/id_ed25519 ; gcloud compute
 alias GGG=' eval "$(ssh-agent -s)" ; ssh-add ~/.ssh/id_ed25519 ; ssh -A -F ~/.ssh/gcp_config gcp '
 alias PUSH2="git fetch && git add -A && git commit -mPUSH --no-verify && git push --no-verify --force"
 alias GRC='git fetch --prune && git reset --hard origin/$(git rev-parse --abbrev-ref HEAD) && git clean -fd'
-alias FINDD=' find . -iname 2>/dev/null '
+#alias FINDD=' find . -iname 2>/dev/null '
+FIND() { find . -iname "*$1*" 2>/dev/null; }
 alias TEST2=' for i in *.py; do stdbuf -oL -eL uv run --no-project "$i" 2>&1 | tee -a log; done ' # 跑目前目錄所有 py，輸出不緩衝、即時附加到 log
 alias TEST=' for i in *.py; do uv run --no-project "$i" 2>&1 | tee -a log; done ' # 跑目前目錄所有 py，輸出附加到 log
 alias GCO=' git checkout '
