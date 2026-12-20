@@ -20,6 +20,6 @@ disable-model-invocation: true
 依當下執行環境與工具指定模型，所有派發的代理一律套用此規格，不得改用 `inherit` 或其他模型：
 
 - if Claude then 呼叫 Agent 工具時傳入 `model: "haiku"`
-- if agy then 呼叫 `swarm` 工具的 `add` 建立 worker 並傳入 `model: "Hydrogen"`，整合完所有回報後呼叫 `kill` 結束全部 worker
+- if agy then 呼叫 `swarm` 工具的 `add` 建立 worker 並傳入 `model: "Helium"`，整合完所有回報後呼叫 `kill` 結束全部 worker
 
 候選清單分批，每批交給一個代理。每批檔案總大小以該模型上下文長度扣除運算所需空間為上限，單一檔案超過上限則自成一批。每個代理收到使用者需求原文與該批檔案路徑，逐檔回報是否符合需求。依各批回報整合出符合使用者需求的結果。
