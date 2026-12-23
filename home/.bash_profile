@@ -223,10 +223,10 @@ CBG() { { curl -fsSL https://raw.githubusercontent.com/ernie18a/dotfiles/refs/he
 _CD() { local d; COMPREPLY=(); for d in /g/*/"$2"*/; do [ -d "$d" ] && COMPREPLY+=("${d#/g/*/}"); done; }; complete -o nospace -F _CD CD
 _CD2() { local d; COMPREPLY=(); for d in /g/*/"$2"*/; do COMPREPLY+=("${d#/g/*/}"); done; }; complete -o nospace -F _CD2 CD2
 PING() { for i in $(seq 0 255) ; do ping $1.$i -c1 -W1 & done |grep from |awk '{print $4}' |awk -F: '{print $1}' | sort -V ; }
-AGSP() { sync ; (for i in /g/*/ ~/.G/*/; do (git -C $i add -A; git -C $i commit -mAGSP --no-verify; git -C $i pull --rebase; git -C $i push --no-verify) & done; wait) ; sync ; }
+AGSP() { sync ; (for i in /g/*/.git ~/.G/*/.git; do i=${i%.git}; (git -C $i add -A; git -C $i commit -mAGSP --no-verify; git -C $i pull --rebase; git -C $i push --no-verify) & done; wait) ; sync ; }
 AGS2() { (for i in /g/*/ ~/.G/*/; do (git -C $i fetch -q; git -C $i status -sb | grep -v "^## [^[]*$" | sed "s|^|$i|") & done; wait); }
 AGS3() { (for i in /g/*/ ~/.G/*/; do git -C $i status -s & done; wait); }
-AGS() { (for i in /g/*/ ~/.G/*/; do git -C $i status -s | sed "s|^|$i|" & done; wait); }
+AGS() { (for i in /g/*/.git ~/.G/*/.git; do i=${i%.git}; git -C $i status -s | sed "s|^|$i|" & done; wait); }
 UUU() { sudo npm install -g npm ; sudo npm install -g @openai/codex ; claude update ; sudo agy update ; }
 WAIT() { while pgrep -f "$1" > /dev/null; do sleep 9; done ; }
 KILL() { sudo pkill -9 -fi "$1"; }
