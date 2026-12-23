@@ -23,4 +23,4 @@ disable-model-invocation: true
 3. 每組字串各寫成 `/tmp/` 下的一個檔案，一行一個，用 `rg -liwF -f <字串檔>` 搜尋原始檔。每一組都命中的策略才是候選。
 4. 候選策略的路徑寫入 `/tmp/` 下的清單檔，一行一個。回報清單檔路徑、候選數量、各組字串。
 
-note: `/g/hedge/filter/DATA/confs_keyword.ini`
+note, default 行為是不寫入  `/g/hedge/filter/DATA/confs_keyword.ini`
