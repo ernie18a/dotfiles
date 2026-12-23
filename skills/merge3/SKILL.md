@@ -1,0 +1,20 @@
+---
+name: merge3
+description: Manual invocation only
+disable-model-invocation: true
+---
+
+The input is a list of documents and a user need. The goal is to merge documents that share the same underlying logic into one group.
+
+Write all output files in English.
+
+Dispatched agents write their results to files only and report back one status line.
+
+1. Split the documents into batches, one agent per batch. Mark documents that do not meet the user need as excluded. For each of the rest, fill three fields:
+   - `data`: the data the decision relies on, stated as what it measures
+   - `edge`: the profit hypothesis, stated down to the market behavior or structural cause
+   - `mechanism`: the calculations and condition structure that lead from the data to the decision, described by their mathematical nature, without indicator names or parameter values
+2. For each field, give all its values to one agent, which outputs a mapping from each original value to a unified value. Synonymous values map to the same unified value.
+3. Apply the mappings with a program. Documents whose three fields are all identical form one group.
+4. Give each group to one agent, which reads the original text of its members, splits off members whose underlying logic differs or cannot be confirmed as the same, and writes the shared logic, the differences between members, and the member list.
+5. Combine the group results into one document with a program and report its path.
