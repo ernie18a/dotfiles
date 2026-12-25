@@ -11,11 +11,10 @@ disable-model-invocation: true
 - 以最小變更完整解決需求根因。
 
 # Build
-- 將具有獨立變更原因的職責拆成獨立 executable（stage）；每個 stage 須可獨立執行、測試或替換，並僅透過 stdin/stdout/file/pipe 與其他 stage 協作，組合成 pipeline。再透過執行單一主要腳本呼叫其他腳本.
-- 主腳本無論正常結束、拋出例外、收到中斷訊號或被 SIGKILL 強制終止，都不得殘留孤兒或僵屍程序。每個程序只能從主執行緒衍生子程序，並須以 `PR_SET_PDEATHSIG` 讓子程序在父程序死亡時收到 SIGKILL，主腳本結束前須終止並回收其衍生的所有子孫程序。
+- 存在多個具有獨立變更原因的職責時，才拆成獨立 executable（stage），各 stage 僅透過 stdin/stdout/file/pipe 協作，由單一主腳本串接。
+- 有衍生子程序時，僅從主執行緒衍生，並以 `PR_SET_PDEATHSIG` 確保父程序死亡時子程序收到 SIGKILL，主腳本結束前終止並回收所有子孫程序。
 - 明確契約、靜態型別、顯式轉換。
-- 使用 fail fast、straight-line programming。處理多個項目時，某一項出錯就回報錯誤並跳過該項，該項不寫入 `./OUT/`，繼續處理下一項。
-- no presence-check
+- 採 straight-line programming，假設輸入與狀態符合契約，不寫防禦性判斷或 fallback 分支，異常交由執行期原生報錯中斷；僅核心業務邏輯本身需要時才使用條件分支。
 - 預設不使用 Options、Optional Arguments 或 Flags。
 - 依專案使用語言遵守對應參考檔：Python 讀 `references/py.md`，Rust 讀 `references/rs.md`。
 - 預設隱藏所有 stdout, 除非使用者要求
