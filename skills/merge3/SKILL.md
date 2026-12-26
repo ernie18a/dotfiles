@@ -4,11 +4,20 @@ description: Manual invocation only
 disable-model-invocation: true
 ---
 
-The input is a list of documents and a user need. The goal is to merge documents that share the same underlying logic into one group.
+Merge documents that share the same underlying logic into one group according to the user need.
 
-Write all output files in English.
+## Input
 
-Dispatched agents write their results to files only and report back one status line.
+- `/g/data/mqcb261049403/.read3.arbitrage/`
+- `/g/data/tv26101718708/.read3.arbitrage/`
+
+## Rules
+
+- Write all output files in English.
+- Dispatch subagents with the `Agent` tool using `model: "sonnet"`.
+- Dispatched agents write their results to files only and report back one status line.
+
+## Workflow
 
 1. Split the documents into batches, one agent per batch. Mark documents that do not meet the user need as excluded. For each of the rest, fill three fields:
    - `data`: the data the decision relies on, stated as what it measures
@@ -19,12 +28,8 @@ Dispatched agents write their results to files only and report back one status l
 4. Give each group to one agent, which reads the original text of its members, splits off members whose underlying logic differs or cannot be confirmed as the same, and writes the shared logic, the differences between members, and the member list.
 5. Combine the group results into one document with a program and report its path.
 
----
+## User Need
 
-    Target: single index future or index options (keep strategies using external series/indices to trade it; exclude
-    multi-asset portfolio/ranking or non-entry logic).
-    Also strip timeframes and exit rules (SL/TP/trailing/holding bars/session close/option TP-SL); compare entry and
-    signal-reset logic only, and list optional overlay filters as differences instead of splitting.
-    Never merge strategies with different input data dimensions or distinct external series, different
-    nonlinear/state-machine structures, or different traded leg structures (future vs option
-    buy/sell/butterfly/calendar).
+- **Target**: single index future or index options (keep strategies using external series/indices to trade it; exclude multi-asset portfolio/ranking or non-entry logic).
+- **Comparison scope**: strip timeframes and exit rules (SL/TP/trailing/holding bars/session close/option TP-SL); compare entry and signal-reset logic only, and list optional overlay filters as differences instead of splitting.
+- **Do not merge**: strategies with different input data dimensions or distinct external series, different nonlinear/state-machine structures, or different traded leg structures (future vs option buy/sell/butterfly/calendar).
