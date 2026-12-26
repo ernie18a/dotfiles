@@ -18,3 +18,13 @@ Dispatched agents write their results to files only and report back one status l
 3. Apply the mappings with a program. Documents whose three fields are all identical form one group.
 4. Give each group to one agent, which reads the original text of its members, splits off members whose underlying logic differs or cannot be confirmed as the same, and writes the shared logic, the differences between members, and the member list.
 5. Combine the group results into one document with a program and report its path.
+
+---
+
+    Target: single index future or index options (keep strategies using external series/indices to trade it; exclude
+    multi-asset portfolio/ranking or non-entry logic).
+    Also strip timeframes and exit rules (SL/TP/trailing/holding bars/session close/option TP-SL); compare entry and
+    signal-reset logic only, and list optional overlay filters as differences instead of splitting.
+    Never merge strategies with different input data dimensions or distinct external series, different
+    nonlinear/state-machine structures, or different traded leg structures (future vs option
+    buy/sell/butterfly/calendar).
