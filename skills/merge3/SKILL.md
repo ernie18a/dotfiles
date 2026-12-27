@@ -1,6 +1,7 @@
 ---
 name: merge3
-description: Merge duplicate trading logic documents into grouped specifications for backtesting.
+description: Manual invocation only
+disable-model-invocation: true
 ---
 
 ## Input
