@@ -7,6 +7,7 @@ disable-model-invocation: true
 - 第一個參數指定針對的對象，查看、討論、修改皆以該對象為準，未給參數時為 `gcp`。對象不是本地端或當下目錄。
   - `gcp`：雲端 VM tmux session，以 `ssh -F ~/.ssh/gcp_config gcp '<指令>'` 存取
   - `papa`：主機 `192.168.213.199`，以 `ssh 192.168.213.199 '<指令>'` 存取
+  - `x16`：主機 `192.168.213.86`，以 `ssh 192.168.213.86 '<指令>'` 存取
   - IP：該 IP 主機，以 `ssh <IP> '<指令>'` 存取
   - `r2`：Cloudflare R2 bucket，連線設定在 `/g/tools/colab/DATA/confs.toml`，以 `/g/tools/colab/DATA/r2.py` 存取
 
