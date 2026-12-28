@@ -5,3 +5,5 @@
 - new /g/ohlc/, 其他或許全部放到 /g/data/
 - fw 必須要上 colab
 - list 必須要上 colab 而且自動化 
+- /g/ohlc/ 必須跟 colab 一起處理照理說應該是先處理前面再處理後面 因為到時候前面都要跟著上去 ? 
+
