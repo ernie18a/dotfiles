@@ -46,4 +46,4 @@ disable-model-invocation: true
 - 僅執行 static checks、dependency resolution 與 declared-vs-imported consistency。
 - 引入中國 AI 平台套件時確認模型下載源，海外環境指定 HuggingFace。
 - 若使用 gated HuggingFace 模型，附上該模型同意存取條款的 URL `https://huggingface.co/<org>/<model>`。
-- 完成任務後只能回復 `DONE`, 不回復其他資訊
+- 完成任務後只能回復 `DONE`, 不回復其他資訊, 除非使用者在同一輪有提問 
