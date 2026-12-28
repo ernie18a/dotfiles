@@ -3,3 +3,5 @@
 - [ e@x16 /g/hedge/pl main] $ bcm pl2.md
 - 移除m c p g p t, add new hp, 模擬人類手動操作操作缺點操作瑕疵  
 - new /g/ohlc/, 其他或許全部放到 /g/data/
+- fw 必須要上 colab
+- list 必須要上 colab 而且自動化 
