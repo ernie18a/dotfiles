@@ -11,7 +11,7 @@ disable-model-invocation: true
 - 以最小變更完整解決需求根因。
 
 # Build
-- 存在多個具有獨立變更原因的職責時，才拆成獨立 executable（stage），各 stage 僅透過 stdin/stdout/file/pipe 協作，由單一主腳本串接。
+- 存在多個具有獨立變更原因的職責，且跨越程序或語言邊界不會引入顯著序列化或顯存搬運瓶頸時，才拆成獨立 executable（stage），由單一主腳本依 DAG 依賴串接；連續共享同一硬體記憶體（如顯存／HBM）的高吞吐計算維持於同一常駐程序內直接傳遞張量。
 - 有衍生子程序時，僅從主執行緒衍生，並以 `PR_SET_PDEATHSIG` 確保父程序死亡時子程序收到 SIGKILL，主腳本結束前終止並回收所有子孫程序。
 - 明確契約、靜態型別、顯式轉換。
 - 採 straight-line programming，假設輸入與狀態符合契約，不寫防禦性判斷或 fallback 分支，異常交由執行期原生報錯中斷；僅核心業務邏輯本身需要時才使用條件分支。
@@ -37,10 +37,10 @@ disable-model-invocation: true
 - conf 與 confs 預設使用 `.ini`，語言或工具無法使用時才改用其他格式。
 
 # Machine
-- AI 推論僅允許使用 GPU，否則報錯。
-- 預設執行環境為 Colab T4 與 RTX 4050，其他 GPU 依實際硬體能力與可用 VRAM 動態偵測。
-- dtype 一律顯式且一致，優先採用模型官方推論預設值，官方未提供時查證模型卡或原始碼訓練 dtype。不支援 bf16 的 GPU 如 T4 改用 fp16，官方未支援 fp16 推論時改用 fp32。
-- 計算或資料量形成瓶頸時遵守 `references/85.md`，CPU、RAM、GPU 與 VRAM 目標使用率約 `85%`，預設 VRAM 總用量上限為 T4 15GB 與 RTX 4050 6GB，其他 GPU 依實測總量計算。
+- AI 推論與大規模張量計算僅允許使用加速器（GPU 或 TPU），無可用加速器時直接報錯，不靜默降級至 CPU。
+- 不假設開發環境即為執行環境；程式碼須於啟動時動態偵測實際硬體（加速器類型、顯存／HBM 容量、原生精度能力與 CPU／RAM），自動調整批次大小、併發數與精度，通用相容低階筆電 GPU、雲端各級 GPU（含無 bf16 之 T4 至高顯存伺服器卡）與 TPU，不得寫死裝置型號或容量。
+- dtype 須顯式宣告並發揮硬體原生吞吐：優先採用模型官方預設值；數值穩定區段（矩陣運算、網路前後向）依裝置能力啟用混合精度（支援 bf16／tf32 者啟用之，不支援 bf16 者如 T4 改用 fp16），數值敏感算子、歸約累計與精密結算顯式鎖定 fp32／fp64。
+- 計算或資料量形成瓶頸時遵守 `references/85.md`，CPU、RAM、加速器算力與顯存使用率上限為 `85%`。
 
 # Misc
 - 僅執行 static checks、dependency resolution 與 declared-vs-imported consistency。
