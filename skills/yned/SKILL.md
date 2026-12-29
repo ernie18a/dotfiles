@@ -1,5 +1,5 @@
 ---
-name: deny
+name: yned
 description: Manual invocation only
 disable-model-invocation: true
 ---
