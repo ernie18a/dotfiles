@@ -246,3 +246,4 @@ CT() { cat ~/.T$1 2>/dev/null ; }
 VT() { vim ~/.T$1 ; }
 HG() { cat ~/.bash_history | grep -ai --color "$1" ; }
 GDU() { uv run --no-project /g/tools/googledrive/main.py "$1" ; }
+COLAB() { python3 /g/tools/colab2/main.py "$@"; }
