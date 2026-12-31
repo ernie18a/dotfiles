@@ -4,7 +4,6 @@
 - 依賴一律採用最新版本。預設來源為 PyPI 官方發布，PyPI 上沒有該套件或最新版落後於官方 GitHub repo 時，改用官方 repo 的 git 依賴並固定到最新 commit。
 - static checks 僅使用 `uvx ruff check --select F` 與 `uvx mypy --ignore-missing-imports`，type check 僅針對專案自身程式碼。
 - 依賴解析以 `uv pip compile` 僅讀 metadata，不建置原始碼，PyPI 依賴加 `--only-binary :all:`，git 依賴只讀取 repo 內 `pyproject.toml` 的靜態 metadata；效能瓶頸熱迴圈優先以框架 JIT／AOT 融合（`torch.compile`、Triton、JAX XLA）加速，僅於框架融合仍不足時引入原生編譯擴充。
-- 加速器計算使用 JAX，PEP 723 只宣告 `jax`，主腳本啟動計算腳本前偵測加速器種類，以 `uv run --with` 加入對應的 JAX 加速器依賴；須維持 fp32 的矩陣運算明確指定最高精度。模型僅有 PyTorch 版時改用 PyTorch，不要求支援 TPU。
 - 加速器能力與可用顯存於啟動時依實際框架動態查詢（如 PyTorch 用 `torch.cuda.is_bf16_supported()` 與 `torch.cuda.get_device_properties(0)`；JAX 用 `jax.devices()`、記憶體統計與平台／CUDA compute capability 判別原生 bf16，禁用名稱字串比對），不寫死硬體規格或單一框架。
 - Transformers 以 `dtype` 參數指定 dtype。
 - PyTorch 序列化改用 `torch.export` 取代已棄用的 `torch.jit.load`。

@@ -37,10 +37,10 @@ disable-model-invocation: true
 - conf 與 confs 預設使用 `.ini`，語言或工具無法使用時才改用其他格式。
 
 # Machine
-- AI 推論與大規模張量計算僅允許使用加速器（GPU 或 TPU），無可用加速器時直接報錯，不靜默降級至 CPU。
-- 使用加速器的程式碼須同時適用於 GPU 與 TPU；啟動時動態偵測實際硬體（加速器類型、顯存／HBM 容量、原生精度能力與 CPU／RAM）並據此調整批次大小、併發數與精度，不得寫死裝置型號或容量。
-- dtype 須顯式宣告並依硬體原生能力動態選取：優先採用模型官方預設值；數值穩定區段依原生能力啟用混合精度（支援 bf16／tf32 者啟用之，僅支援 fp16 者改用 fp16），數值敏感算子與歸約累計鎖定 fp32。
-- 計算或資料量形成瓶頸時遵守 `references/85.md`，CPU、RAM、加速器算力與顯存使用率上限為 `85%`。
+- AI 推論僅允許使用 GPU 或 TPU。
+- 預設執行環境為 Colab T4、RTX 4050 與 TPU，其他加速器依實際硬體能力與可用顯存動態偵測。
+- dtype 一律顯式且一致，採用模型官方推論預設值；硬體不支援時改用 fp16，官方未支援 fp16 時改用 fp32。以 batch、pipeline、cache 管理顯存，不量化。
+- 計算或資料量形成瓶頸時遵守 `references/85.md`，CPU、RAM、加速器與顯存目標使用率約 `85%`。
 
 # Misc
 - 僅執行 static checks、dependency resolution 與 declared-vs-imported consistency。
