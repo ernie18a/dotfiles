@@ -4,7 +4,7 @@ description: Manual invocation only
 disable-model-invocation: true
 ---
 
-- follow skill `$deny`
+- follow skill `$yned`
 - 依當下執行環境指定 subagent 模型：
 - if Claude then 呼叫 Agent 工具時傳入 `model: "haiku"`
 - if Codex then 呼叫 `spawn_agent` 時指定模型 gpt-luna，並傳入 `fork_turns: "none"`
