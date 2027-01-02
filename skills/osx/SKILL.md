@@ -1,5 +1,5 @@
 ---
-name: osnow
+name: osx
 description: Manual invocation only
 disable-model-invocation: true
 ---
