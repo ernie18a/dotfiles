@@ -1,5 +1,5 @@
 ---
-name: os2
+name: osnow
 description: Manual invocation only
 disable-model-invocation: true
 ---

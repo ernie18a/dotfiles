@@ -1,5 +1,5 @@
 ---
-name: os
+name: osmd
 description: Manual invocation only
 disable-model-invocation: true
 ---
