@@ -38,8 +38,10 @@ disable-model-invocation: true
 
 # Machine
 - AI 推論僅允許使用 GPU 或 TPU。
-- 預設執行環境為 Colab T4、RTX 4050 與 TPU，其他加速器依實際硬體能力與可用顯存動態偵測。
-- dtype 一律顯式且一致，採用模型官方推論預設值；硬體不支援時改用 fp16，官方未支援 fp16 時改用 fp32。以 batch、pipeline、cache 管理顯存，不量化。
+- 預設執行環境為 Colab T4、Colab v5e-1 與 RTX 4050，其他加速器依實際硬體能力與可用顯存動態偵測。
+- 加速器程式只寫一份，切換執行環境不需修改程式或設定。硬體差異僅限依賴、dtype 與批次大小，於啟動時偵測一次，其他程式碼不判斷硬體。
+- 自行撰寫的加速器計算選用同時支援 GPU 與 TPU 的框架；既有模型或套件僅支援 GPU 時沿用其框架，不為 TPU 另寫版本。
+- dtype 一律顯式且一致，採用模型官方推論預設值；硬體無原生支援時 bf16 與 fp16 互換，官方未支援替代的 dtype 時改用 fp32。以 batch、pipeline、cache 管理顯存，不量化。
 - 計算或資料量形成瓶頸時遵守 `references/85.md`，CPU、RAM、加速器與顯存目標使用率約 `85%`。
 
 # Misc

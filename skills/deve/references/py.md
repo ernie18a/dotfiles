@@ -4,7 +4,9 @@
 - 依賴一律採用最新版本。預設來源為 PyPI 官方發布，PyPI 上沒有該套件或最新版落後於官方 GitHub repo 時，改用官方 repo 的 git 依賴並固定到最新 commit。
 - static checks 僅使用 `uvx ruff check --select F` 與 `uvx mypy --ignore-missing-imports`，type check 僅針對專案自身程式碼。
 - 依賴解析以 `uv pip compile` 僅讀 metadata，不建置原始碼，PyPI 依賴加 `--only-binary :all:`，git 依賴只讀取 repo 內 `pyproject.toml` 的靜態 metadata；效能瓶頸熱迴圈優先以框架 JIT／AOT 融合（`torch.compile`、Triton、JAX XLA）加速，僅於框架融合仍不足時引入原生編譯擴充。
-- 加速器能力與可用顯存於啟動時依實際框架動態查詢（如 PyTorch 用 `torch.cuda.is_bf16_supported()` 與 `torch.cuda.get_device_properties(0)`；JAX 用 `jax.devices()`、記憶體統計與平台／CUDA compute capability 判別原生 bf16，禁用名稱字串比對），不寫死硬體規格或單一框架。
+- 加速器能力與可用顯存於啟動時依實際框架動態查詢（如 PyTorch 用 `torch.cuda.is_bf16_supported(including_emulation=False)` 與 `torch.cuda.get_device_properties(0)`；JAX 用 `jax.devices()`、記憶體統計與平台／CUDA compute capability 判別原生 bf16，禁用名稱字串比對），不寫死硬體規格。
+- 依賴因加速器而異時，由 entry script 偵測後以 `uv run --with` 加入。
+- JAX 須維持 fp32 的矩陣運算以 `jax_default_matmul_precision` 指定精度。
 - Transformers 以 `dtype` 參數指定 dtype。
 - PyTorch 序列化改用 `torch.export` 取代已棄用的 `torch.jit.load`。
 - 海外環境的中國 AI 平台套件以 `hub="hf"` 等參數指定 HuggingFace。
