@@ -1,5 +1,5 @@
 ---
-name: janest
+name: jsr
 description: Manual invocation only
 disable-model-invocation: true
 ---
