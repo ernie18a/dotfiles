@@ -24,3 +24,4 @@
 - `UR`是`uv run --no-project`的 bash alias。
 - 如果使用的 agent is agy, 輸出 Markdown 表格時，在每兩筆資料列之間插入一列分隔列，每格填入 `───`
 - 使用者是使用語音輸入, 所以會有更多比例的同音(或是接近的發音)異意錯別字
+- 如果有 bash script, 一律 `bash run.sh` 執行腳本而不是直接執行 腳本的可執行權限 
